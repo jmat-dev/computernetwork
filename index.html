@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computer Networks 20CST3241: Study Hub</title>
+<meta name="claude:search" content="A study website for the Computer Networks course (20CST3241). It has module checklists with progress tracking, quiz and port games, an assignment tracker, and tools such as a subnet calculator, number converter and marks calculator. Similar to a learning management dashboard.">
+<style>
+:root{--bg:#f3f6f4;--sf:#fff;--tx:#17262b;--mu:#5d6f73;--ac:#0b7a75;--ac2:#e0a100;--bd:#d3dedb;--ok:#2e8b4f;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1c;--sf:#172629;--tx:#e6f0ee;--mu:#93a9a9;--ac:#3fc1b8;--ac2:#f0c040;--bd:#28403f;--ok:#5fc983;--bad:#ef7a6c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1c;--sf:#172629;--tx:#e6f0ee;--mu:#93a9a9;--ac:#3fc1b8;--ac2:#f0c040;--bd:#28403f;--ok:#5fc983;--bad:#ef7a6c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5rem}
+header{padding:28px 20px 12px;max-width:980px;margin:auto}
+header h1{font-size:clamp(1.7rem,5vw,2.6rem)}
+.meta{color:var(--mu);margin:.2rem 0 1rem}
+.chips span{display:inline-block;background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:2px 12px;margin:0 6px 6px 0;font-size:.85rem}
+.bar{height:12px;background:var(--bd);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .4s}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--bd)}
+nav div{max-width:980px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:6px 14px}
+nav button{background:none;border:0;color:var(--mu);padding:8px 14px;font:inherit;cursor:pointer;border-radius:8px;white-space:nowrap}
+nav button.on{background:var(--ac);color:#fff}
+main{max-width:980px;margin:auto;padding:18px 20px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+button.b,select,input,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px}
+button.b{background:var(--ac);color:#fff;border:0;cursor:pointer;padding:9px 16px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+label{display:block;margin:.4rem 0 .15rem;font-size:.9rem;color:var(--mu)}
+details{border:1px solid var(--bd);border-radius:10px;background:var(--sf);margin-bottom:10px}
+summary{cursor:pointer;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+details .in{padding:0 14px 12px}
+.t{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,transparent)}
+.res{font-family:Consolas,monospace;font-size:.92rem}
+.res div{display:flex;justify-content:space-between;border-bottom:1px solid var(--bd);padding:4px 0;gap:10px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--bd);padding:6px;text-align:left}
+.wrap{overflow-x:auto}
+.mu{color:var(--mu);font-size:.9rem}
+.big{font-size:2rem;font-family:Georgia,serif}
+</style>
+</head>
+<body>
+<header>
+<h1>Computer Networks</h1>
+<p class="meta">20CST3241 · S6 Computer Science and Engineering · 4 credits · Saintgits (L-T-P-H-Z 3-1-0-0-0)</p>
+<div class="chips"><span>Prerequisite: Computer Architecture and Organisation</span><span>CIE 40 + ESE 60</span><span>5 modules · 33 teaching hours</span></div>
+<p class="mu" style="margin:8px 0 4px">Overall course progress: <b id="ovT">0%</b></p>
+<div class="bar"><i id="ovB"></i></div>
+</header>
+<nav><div id="tabs"></div></nav>
+<main>
+
+<section id="home">
+<div class="grid">
+<div class="card"><h3>Course objectives</h3><ul><li>Explain and apply the fundamental concepts of computer networking.</li><li>Analyse the different protocols in a computer network.</li><li>Analyse the existing network technologies.</li><li>Design an appropriate network for an environment.</li></ul></div>
+<div class="card"><h3>Course outcomes</h3><ul><li><b>CO1</b> Analyse the communication systems behind computer networks.</li><li><b>CO2</b> Compare protocols and their role in data transmission.</li><li><b>CO3</b> Design network topologies for scalability, reliability and performance.</li><li><b>CO4</b> Evaluate throughput, latency and bandwidth, and suggest optimisations.</li><li><b>CO5</b> Apply theory of ports to real-world scenarios.</li></ul></div>
+</div>
+<div class="card"><h3>How you are assessed</h3>
+<div class="wrap"><table><tr><th>Component</th><th>Marks</th></tr><tr><td>Internal tests I and II</td><td>7.5 + 7.5</td></tr><tr><td>Assignments 1 and 2</td><td>7.5 + 7.5</td></tr><tr><td>Attendance</td><td>10</td></tr><tr><td>End semester exam (ESE)</td><td>60</td></tr></table></div>
+<p class="mu">ESE paper: Part A has 5 questions of 3 marks each (one per module). Part B has 10 questions of 9 marks (two per module, answer one from each module).</p></div>
+<div class="card"><h3>Books</h3><p><b>Textbooks:</b> Tanenbaum, <i>Computer Networks</i> (4th ed.); Forouzan, <i>Data Communications and Networking</i> (4th ed.); Chappell, <i>Wireshark 101</i> (2nd ed.).</p><p><b>Reference:</b> Kurose and Ross, <i>Computer Networking: A Top-Down Approach</i>; Peterson and Davie, <i>Computer Networks: A Systems Approach</i>; Halsall; Keshav.</p></div>
+</section>
+
+<section id="mods"><p class="mu">Tick each topic as you finish it. Progress is saved in this browser.</p><div id="modList"></div></section>
+
+<section id="games">
+<div class="grid">
+<div class="card"><h3>Networks quiz</h3><p class="mu">10 random questions across all modules.</p><button class="b" onclick="startQ('gen')">Start quiz</button> <span class="mu" id="bestGen"></span></div>
+<div class="card"><h3>Port match</h3><p class="mu">Pick the right port number for each protocol (Module IV).</p><button class="b" onclick="startQ('port')">Start game</button> <span class="mu" id="bestPort"></span></div>
+</div>
+<div class="card" id="qbox" hidden></div>
+<div class='grid'><div class='card' id='osBox'></div><div class='card' id='spBox'></div></div>
+</section>
+
+<section id="notes"><p class="mu">Quick revision notes for each module. Use them with the textbooks, not instead of them.</p><div id="noteList"></div></section>
+<section id='learn'>
+<div class='card'><h3>Flashcards</h3><div id='fcBox'></div></div>
+<div class='card'><h3>Step-by-step simulators</h3><select id='simSel' aria-label='Simulator'></select><div id='simBox' style='margin-top:10px'></div></div>
+<div class='card'><h3>Exam question bank</h3><p class='mu'>Part A (3 marks) and Part B (9 marks) style questions. Try to answer first, then open the model answer.</p><div id='qbList'></div></div>
+<div class='card'><h3>Labs on your own computer</h3>
+<details><summary>Ping and traceroute</summary><div class='in'><ol><li>Run ping 8.8.8.8 and note the reply time and TTL.</li><li>Run tracert example.com (Windows) or traceroute example.com (Mac, Linux).</li><li>Count the hops and find where the delay jumps. These replies are ICMP messages.</li></ol></div></details>
+<details><summary>Netstat and ARP</summary><div class='in'><ol><li>Run netstat -an and find the LISTENING ports. Match each to a protocol.</li><li>Run arp -a to see the IP to MAC table of your network.</li></ol></div></details>
+<details><summary>Nmap (scan only your own machine)</summary><div class='in'><ol><li>Run nmap localhost.</li><li>Note each open port and the service name. Explain why each is open.</li></ol></div></details>
+<details><summary>Wireshark packet capture</summary><div class='in'><ol><li>Start a capture on your Wi-Fi or Ethernet adapter.</li><li>Open a website, then stop the capture.</li><li>Filter dns to find the query and reply.</li><li>Filter tcp.flags.syn==1 to see the three-way handshake.</li><li>Filter http to see the request. Compare the layers in the packet details pane with the OSI model.</li></ol></div></details></div>
+<div class='card'><h3>Memory tricks</h3><ul><li>OSI top to bottom: <b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing.</li><li>OSI bottom to top: <b>P</b>lease <b>D</b>o <b>N</b>ot <b>T</b>hrow <b>S</b>ausage <b>P</b>izza <b>A</b>way.</li><li>TCP is registered post (confirmed delivery). UDP is a postcard (fast, no guarantee).</li><li>DNS is the phone book. DHCP is the hotel desk that hands out room numbers.</li><li>NAT is the office receptionist who forwards calls for everyone through one number.</li><li>ARP is shouting across the room: who has this IP address?</li></ul></div>
+</section>
+<section id='plan'>
+<div class='grid'><div class='card' id='statBox'></div><div class='card'><h3>Exam countdown planner</h3><label for='exD'>Exam date</label><input type='date' id='exD'><p id='exO' class='mu' style='margin-top:8px'></p></div></div>
+<div class='card'><h3>Badges</h3><div id='bgBox'></div></div>
+<div class='card'><h3>Weak topics to revise first</h3><div id='weakBox'></div></div>
+<div class='card'><h3>Rate your topics</h3><div id='rateBox'></div></div>
+</section>
+<section id="asg">
+<div class="card"><h3>Submission through Linways</h3><p style="margin:0">Each assignment is worth 7.5 marks. Read the questions here and submit your answers through Linways before the deadline set by your faculty.</p></div>
+<div id="asgList"></div>
+</section>
+
+<section id="tools">
+<div class="grid">
+<div class="card"><h3>Subnet calculator</h3>
+<label for="ip">IPv4 address</label><input id="ip" value="192.168.10.37">
+<label for="pf">Prefix length (0 to 32)</label><input id="pf" type="number" min="0" max="32" value="26">
+<div class="res" id="subOut" style="margin-top:10px"></div></div>
+<div class="card"><h3>Number converter</h3>
+<label for="cd">Decimal</label><input id="cd" value="192">
+<label for="cb">Binary</label><input id="cb">
+<label for="ch">Hex</label><input id="ch">
+<p class="mu">Type in any box. Useful for IP octets and masks.</p></div>
+<div class="card"><h3>Delay calculator</h3>
+<label for="ds">Packet size (bits)</label><input id="ds" type="number" value="8000">
+<label for="dr">Bandwidth (Mbps)</label><input id="dr" type="number" value="10">
+<label for="dd">Distance (km)</label><input id="dd" type="number" value="2000">
+<div class="res" id="dOut" style="margin-top:10px"></div>
+<p class="mu">Assumes signal speed 2×10⁸ m/s.</p></div>
+<div class="card"><h3>Marks calculator</h3>
+<label for="m1">Internal test I (of 7.5)</label><input id="m1" type="number" step=".5" value="0">
+<label for="m2">Internal test II (of 7.5)</label><input id="m2" type="number" step=".5" value="0">
+<label for="m3">Assignment 1 (of 7.5)</label><input id="m3" type="number" step=".5" value="0">
+<label for="m4">Assignment 2 (of 7.5)</label><input id="m4" type="number" step=".5" value="0">
+<label for="m5">Attendance (of 10)</label><input id="m5" type="number" step=".5" value="0">
+<label for="m6">ESE (of 60)</label><input id="m6" type="number" value="0">
+<div class="res" id="mOut" style="margin-top:10px"></div></div>
+</div>
+<div class="card"><h3>Ports and protocols cheat sheet</h3><div class="wrap"><table id="portT"></table></div></div>
+<div class="card"><h3>OSI and TCP/IP layers</h3><div class="wrap"><table><tr><th>OSI layer</th><th>TCP/IP layer</th><th>Examples</th></tr><tr><td>7 Application, 6 Presentation, 5 Session</td><td>Application</td><td>HTTP, DNS, FTP, SNMP</td></tr><tr><td>4 Transport</td><td>Transport</td><td>TCP, UDP</td></tr><tr><td>3 Network</td><td>Internet</td><td>IP, ICMP, ARP</td></tr><tr><td>2 Data link, 1 Physical</td><td>Link</td><td>Ethernet, HDLC</td></tr></table></div></div>
+</section>
+</main>
+
+<script>
+var MODS=[
+["Module I: Fundamentals, models and performance",5,"CO1",["Uses of computer networks","Hardware components of a network","OSI reference model","TCP/IP reference model","Comparison of OSI and TCP/IP","Physical topologies","Bandwidth, throughput, latency","Delay product"]],
+["Module II: Data transmission and link layer",6,"CO2",["Physical layer and modes of communication","Transmission media","Data link layer design issues","Error detection and correction","Sliding window protocols","HDLC","Medium access control sublayer"]],
+["Module III: Network layer, routing and IP addressing",7,"CO3",["Network layer design issues","Shortest path routing","Distance vector routing","Flooding","Link state routing","Multicast routing","Congestion control algorithms","IP protocol and addresses","IP classes","Subnetting and supernetting"]],
+["Module IV: Network protocols and ports",8,"CO4",["ICMP","ARP and RARP","DHCP","Ports and their types (hardware, software)","Common ports and protocols","Port scanning and security (Netstat, Nmap)","Firewalls and port filtering","NAT and port forwarding"]],
+["Module V: Transport and application layer",7,"CO5",["Services provided to upper layers","UDP","TCP and segment header","TCP congestion control","FTP","DNS","MIME","SNMP","WWW","Case study: Wireshark packet analysis"]]];
+var PORTS=[["FTP data / control","20 / 21"],["SSH","22"],["Telnet","23"],["SMTP","25"],["DNS","53"],["DHCP server","67"],["HTTP","80"],["POP3","110"],["SNMP","161"],["IMAP","143"],["HTTPS","443"],["RDP","3389"]];
+var GQ=[
+["How many layers does the OSI model have?",["5","7","4","6"],1],
+["Which layer of the OSI model handles routing?",["Data link","Transport","Network","Session"],2],
+["Bandwidth-delay product measures:",["Bits in flight on the link","Packet loss","Router speed","Error rate"],0],
+["Which protocol maps an IP address to a MAC address?",["RARP","ARP","ICMP","DHCP"],1],
+["Which routing algorithm uses the Bellman-Ford idea?",["Link state","Flooding","Distance vector","Multicast"],2],
+["Default mask of a Class C network:",["255.0.0.0","255.255.0.0","255.255.255.0","255.255.255.255"],2],
+["Which protocol is connectionless?",["TCP","UDP","FTP","SMTP"],1],
+["Dijkstra's algorithm is used in:",["Link state routing","Distance vector routing","ARP","CSMA"],0],
+["Usable hosts in a /26 subnet:",["30","62","64","126"],1],
+["Ping uses which protocol?",["ARP","UDP","ICMP","DHCP"],2],
+["TCP uses which mechanism to avoid overwhelming the receiver?",["Flow control with a window","Flooding","NAT","Subnetting"],0],
+["Which tool captures and analyses packets?",["Wireshark","Netstat only","DHCP","MIME"],0],
+["NAT mainly helps to:",["Share one public IP among many hosts","Encrypt mail","Resolve names","Detect errors"],0],
+["Which service resolves domain names to IP addresses?",["SNMP","DNS","FTP","DHCP"],1],
+["Class A addresses start with first octet in:",["1 to 126","128 to 191","192 to 223","224 to 239"],0]];
+var S={},KEY="cn20CST3241";
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
+S.d=S.d||{};S.a=S.a||{};S.best=S.best||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var TABS=[["home","Overview"],["mods","Modules"],["notes","Notes"],["learn","Learn"],["games","Games"],["asg","Assignments"],["tools","Tools"],["plan","Plan"]];
+$("tabs").innerHTML=TABS.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join("");
+function show(id){TABS.forEach(function(t){$(t[0]).classList.toggle("on",t[0]==id)});[].forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.t==id)});if(location.hash!="#"+id)history.replaceState(null,"","#"+id)}
+$("tabs").onclick=function(e){if(e.target.dataset.t)show(e.target.dataset.t)};
+// modules
+function pct(m){var n=0;MODS[m][3].forEach(function(_,i){if(S.d[m+"-"+i])n++});return Math.round(100*n/MODS[m][3].length)}
+function renderMods(){
+$("modList").innerHTML=MODS.map(function(m,mi){return '<details'+(mi==0?' open':'')+'><summary><span>'+m[0]+'</span><span class="mu">'+m[1]+' hrs · '+m[2]+' · <b>'+pct(mi)+'%</b></span></summary><div class="in"><div class="bar" style="margin-bottom:8px"><i style="width:'+pct(mi)+'%"></i></div>'+m[3].map(function(t,i){var k=mi+"-"+i;return '<label class="t" style="color:var(--tx);font-size:1rem;margin:0"><input type="checkbox" data-k="'+k+'"'+(S.d[k]?' checked':'')+'> '+t+'</label>'}).join("")+'</div></details>'}).join("");
+var all=0,done=0;MODS.forEach(function(m,mi){m[3].forEach(function(_,i){all++;if(S.d[mi+"-"+i])done++})});
+var p=Math.round(100*done/all);$("ovT").textContent=p+"% ("+done+" of "+all+" topics)";$("ovB").style.width=p+"%"}
+$("modList").onchange=function(e){var k=e.target.dataset.k;if(!k)return;var open=[].map.call(document.querySelectorAll("#modList details"),function(d){return d.open});S.d[k]=e.target.checked;save();renderMods();[].forEach.call(document.querySelectorAll("#modList details"),function(d,i){d.open=open[i]})};
+// assignments
+function renderAsg(){
+$("asgList").innerHTML=[1,2].map(function(n){var a=S.a[n]||{};return '<div class="card"><h3>Assignment '+n+' (7.5 marks)</h3><label for="at'+n+'">Topic</label><input id="at'+n+'" data-n="'+n+'" data-f="t" style="width:100%" value="'+(a.t||"").replace(/"/g,"&quot;")+'"><div class="grid"><div><label for="ad'+n+'">Due date</label><input type="date" id="ad'+n+'" data-n="'+n+'" data-f="d" value="'+(a.d||"")+'" style="width:100%"></div><div><label for="as'+n+'">Status</label><select id="as'+n+'" data-n="'+n+'" data-f="s" style="width:100%">'+["Not started","In progress","Submitted"].map(function(s){return '<option'+(a.s==s?' selected':'')+'>'+s+'</option>'}).join("")+'</select></div></div><label for="an'+n+'">Notes</label><textarea id="an'+n+'" data-n="'+n+'" data-f="n" rows="3" style="width:100%">'+(a.n||"").replace(/</g,"&lt;")+'</textarea><p class="mu" id="aw'+n+'">'+due(a)+'</p></div>'}).join("")+'<div class="card"><h3>Idea starters</h3><ul class="mu"><li>Compare OSI and TCP/IP with a real packet capture in Wireshark.</li><li>Design a campus network with subnets and justify the topology.</li><li>Scan your own lab machine with Nmap and explain each open port.</li><li>Trace one web request through DNS, TCP and HTTP.</li></ul></div>'}
+function due(a){if(!a.d)return "";var d=Math.ceil((new Date(a.d)-new Date().setHours(0,0,0,0))/864e5);if(a.s=="Submitted")return "Submitted.";return d<0?"Overdue by "+(-d)+" day(s).":d==0?"Due today.":d+" day(s) left."}
+$("asgList").oninput=function(e){var n=e.target.dataset.n;if(!n)return;S.a[n]=S.a[n]||{};S.a[n][e.target.dataset.f]=e.target.value;save();$("aw"+n).textContent=due(S.a[n])};
+var NOTES=[
+["Module I: Fundamentals",["<b>Uses:</b> resource sharing, communication (email, video calls), e-commerce, remote access, cloud services.","<b>Hardware:</b> NIC, repeater, hub (layer 1), bridge and switch (layer 2), router (layer 3), gateway, access point, modem.","<b>OSI layers (top to bottom):</b> Application, Presentation, Session, Transport, Network, Data link, Physical.","<b>TCP/IP layers:</b> Application, Transport, Internet, Link. It merges the top three and bottom two OSI layers.","<b>OSI vs TCP/IP:</b> OSI is a generic reference model and was designed before its protocols. TCP/IP grew from working protocols and is what the Internet uses.","<b>Topologies:</b> bus (one cable, cheap, single point of failure), star (central switch, easy to manage), ring, mesh (reliable, costly), tree.","<b>Performance:</b> bandwidth is the link capacity, throughput is the actual rate achieved, latency is the time for data to travel. Delay product (bandwidth × delay) is the number of bits in flight on the link."]],
+["Module II: Transmission and link layer",["<b>Modes:</b> simplex (one way), half duplex (both ways, one at a time), full duplex (both ways at once).","<b>Media:</b> guided (twisted pair, coaxial, optical fibre) and unguided (radio, microwave, infrared, satellite).","<b>Data link design issues:</b> framing, error control, flow control, services to the network layer.","<b>Error detection:</b> parity, checksum, CRC. <b>Correction:</b> Hamming code (check bits sit at positions that are powers of 2).","<b>Sliding window:</b> stop-and-wait, Go-Back-N (resend from the lost frame), selective repeat (resend only the lost frame). Window sizes: GBN is 2ⁿ−1, SR is 2ⁿ⁻¹.","<b>HDLC:</b> bit-oriented protocol with flag 01111110 and bit stuffing. Frames: I (information), S (supervisory), U (unnumbered).","<b>MAC sublayer:</b> ALOHA and slotted ALOHA, CSMA, CSMA/CD (Ethernet), CSMA/CA (Wi-Fi)."]],
+["Module III: Network layer",["<b>Design issues:</b> store-and-forward switching, connectionless vs connection-oriented service, routing.","<b>Shortest path:</b> Dijkstra's algorithm picks the lowest-cost unvisited node each round.","<b>Distance vector:</b> each router shares its table with neighbours (Bellman-Ford). Suffers from count-to-infinity. Used by RIP.","<b>Link state:</b> every router floods link information, then runs Dijkstra on the full map. Used by OSPF.","<b>Flooding</b> sends a packet on every link. <b>Multicast</b> sends to a group only.","<b>Congestion control:</b> traffic shaping, leaky bucket, token bucket, choke packets, load shedding.","<b>IP classes:</b> A (1 to 126, /8), B (128 to 191, /16), C (192 to 223, /24), D multicast, E reserved.","<b>Subnetting:</b> borrow host bits to make smaller networks. Usable hosts = 2ʰ − 2. <b>Supernetting</b> merges contiguous networks into one larger prefix."]],
+["Module IV: Protocols and ports",["<b>ICMP:</b> error and diagnostic messages. Ping uses echo request and reply, traceroute uses TTL expiry.","<b>ARP:</b> IP to MAC. <b>RARP:</b> MAC to IP (replaced by DHCP).","<b>DHCP:</b> assigns IP, mask, gateway and DNS automatically. Steps: Discover, Offer, Request, Acknowledge.","<b>Ports:</b> 16-bit numbers (0 to 65535). Well-known 0 to 1023, registered 1024 to 49151, dynamic 49152 to 65535.","<b>Common ports:</b> HTTP 80, HTTPS 443, FTP 20/21, SSH 22, SMTP 25, DNS 53, POP3 110.","<b>Tools:</b> Netstat lists connections and listening ports. Nmap scans hosts for open ports. Scanning without permission is illegal or against policy.","<b>Firewall</b> filters packets by rules. <b>Port filtering</b> allows or blocks ports. <b>NAT</b> maps private addresses to one public address. <b>Port forwarding</b> sends outside traffic on a port to an inside host."]],
+["Module V: Transport and application layer",["<b>Transport services:</b> process-to-process delivery, multiplexing, reliability, flow and congestion control.","<b>UDP:</b> connectionless, 8-byte header (source port, destination port, length, checksum). Fast, no guarantee. Used by DNS queries, streaming.","<b>TCP:</b> connection-oriented, reliable, ordered. Three-way handshake: SYN, SYN-ACK, ACK. Four-step close with FIN.","<b>TCP header fields:</b> ports, sequence number, acknowledgement number, flags (SYN, ACK, FIN, RST, PSH, URG), window size, checksum.","<b>TCP congestion control:</b> slow start (window doubles each RTT), congestion avoidance (grows by 1 per RTT), fast retransmit and fast recovery.","<b>FTP</b> uses two connections (control 21, data 20). <b>DNS</b> maps names to IPs through a hierarchy of root, TLD and authoritative servers. <b>MIME</b> lets email carry non-text content. <b>SNMP</b> monitors and manages devices. <b>WWW</b> runs on HTTP and URLs.","<b>Wireshark:</b> captures packets. Use capture and display filters, for example tcp.port == 80, to follow a handshake or a DNS lookup."]]];
+function renderNotes(){$("noteList").innerHTML=NOTES.map(function(n,i){return '<details'+(i==0?' open':'')+'><summary>'+n[0]+'</summary><div class="in"><ul>'+n[1].map(function(x){return '<li style="margin:6px 0">'+x+'</li>'}).join("")+'</ul></div></details>'}).join("")}
+var AQ=[["Assignment 1 (Modules I to III)",["Compare the OSI and TCP/IP reference models. Explain why TCP/IP is used in practice.","A link has a bandwidth of 10 Mbps and a one-way propagation delay of 20 ms. Calculate the delay product and explain what it means.","Explain Go-Back-N and Selective Repeat sliding window protocols with a neat diagram. Compare their efficiency.","Find the CRC for the data 1101011011 using the generator polynomial x⁴ + x + 1.","Use Dijkstra's algorithm to find the shortest paths from one source node in a network of six nodes of your choice. Show each step.","A company has the network 192.168.10.0/24 and needs 4 subnets. Give the subnet mask, network address, broadcast address and host range of each subnet."]],
+["Assignment 2 (Modules IV and V)",["Explain how ARP and DHCP work. Show the message exchange for each.","List the well-known ports for HTTP, HTTPS, FTP, SSH, SMTP and DNS. Explain how Netstat and Nmap help in port security checks.","Differentiate NAT and port forwarding. Describe a home router setup that uses both.","Compare UDP and TCP. Draw the TCP segment header and explain each field.","Explain TCP slow start and congestion avoidance. Plot how the congestion window changes over 10 RTTs.","Capture a web page request in Wireshark. Report the DNS query, the TCP three-way handshake and the HTTP request, with screenshots."]]];
+function renderAsg2(){$("asgList").innerHTML=AQ.map(function(a){return '<div class="card"><h3>'+a[0]+'</h3><ol>'+a[1].map(function(q){return '<li style="margin:8px 0">'+q+'</li>'}).join("")+'</ol></div>'}).join("")}
+// games
+var Q=null;
+function startQ(kind){var qs;
+if(kind=="gen"){qs=GQ.slice().sort(function(){return Math.random()-.5}).slice(0,10).map(function(q){var c=q[1][q[2]];var o=q[1].slice().sort(function(){return Math.random()-.5});return{q:q[0],o:o,a:o.indexOf(c)}})}
+else{qs=PORTS.slice().sort(function(){return Math.random()-.5}).slice(0,8).map(function(p){var o=[p[1]];PORTS.slice().sort(function(){return Math.random()-.5}).forEach(function(x){if(o.length<4&&o.indexOf(x[1])<0)o.push(x[1])});o.sort(function(){return Math.random()-.5});return{q:"Which port does "+p[0]+" use?",o:o,a:o.indexOf(p[1])}})}
+Q={k:kind,qs:qs,i:0,s:0};drawQ()}
+function drawQ(){var b=$("qbox");b.hidden=false;
+if(Q.i>=Q.qs.length){var best=S.best[Q.k]||0;if(Q.s>best){S.best[Q.k]=Q.s;save()}best=S.best[Q.k];b.innerHTML='<h3>Finished</h3><p class="big">'+Q.s+' / '+Q.qs.length+'</p><p>'+(Q.s==Q.qs.length?"Perfect score.":Q.s>=Q.qs.length*.7?"Strong result. Try again for a perfect round.":"Review the matching module, then play again.")+'</p><button class="b" onclick="startQ(Q.k)">Play again</button>';bests();return}
+var q=Q.qs[Q.i];b.innerHTML='<p class="mu">Question '+(Q.i+1)+' of '+Q.qs.length+' · Score '+Q.s+'</p><h3>'+q.q+'</h3>'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o+'</button>'}).join("")+'<p id="fb" class="mu"></p>'}
+$("qbox").onclick=function(e){var i=e.target.dataset.i;if(i===undefined||Q.lock)return;i=+i;var q=Q.qs[Q.i];Q.lock=true;var bs=$("qbox").querySelectorAll(".opt");bs[q.a].classList.add("ok");if(i==q.a)Q.s++;else{bs[i].classList.add("no");$("fb").textContent="Correct answer: "+q.o[q.a]}setTimeout(function(){Q.lock=false;Q.i++;drawQ()},i==q.a?700:1600)};
+function bests(){$("bestGen").textContent=S.best.gen!=null?"Best: "+S.best.gen+"/10":"";$("bestPort").textContent=S.best.port!=null?"Best: "+S.best.port+"/8":""}
+// tools
+function ip2n(s){var p=s.trim().split(".");if(p.length!=4)return null;var n=0;for(var i=0;i<4;i++){if(!/^\d+$/.test(p[i])||+p[i]>255)return null;n=n*256+ +p[i]}return n}
+function n2ip(n){return[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join(".")}
+function sub(){var n=ip2n($("ip").value),p=parseInt($("pf").value,10),o=$("subOut");if(n===null||!(p>=0&&p<=32)){o.innerHTML='<div>Enter a valid IPv4 address and a prefix from 0 to 32.</div>';return}
+var m=p==0?0:(0xFFFFFFFF<<(32-p))>>>0,net=(n&m)>>>0,bc=(net|(~m>>>0))>>>0,h=p>=31?(p==31?2:1):Math.pow(2,32-p)-2;
+var cls=(n>>>24)<128?"A":(n>>>24)<192?"B":(n>>>24)<224?"C":(n>>>24)<240?"D":"E";
+o.innerHTML=[["Class (by first octet)",cls],["Subnet mask",n2ip(m)],["Network address",n2ip(net)],["Broadcast address",n2ip(bc)],["First host",p>=31?"n/a":n2ip(net+1)],["Last host",p>=31?"n/a":n2ip(bc-1)],["Usable hosts",h]].map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("")}
+$("ip").oninput=$("pf").oninput=sub;
+function conv(from){var v;if(from=="d")v=parseInt($("cd").value,10);else if(from=="b")v=parseInt($("cb").value,2);else v=parseInt($("ch").value,16);
+if(isNaN(v)||v<0){if(from!="d")$("cd").value="";return}if(from!="d")$("cd").value=v;if(from!="b")$("cb").value=v.toString(2);if(from!="h")$("ch").value=v.toString(16).toUpperCase()}
+$("cd").oninput=function(){conv("d")};$("cb").oninput=function(){conv("b")};$("ch").oninput=function(){conv("h")};
+function delay(){var L=+$("ds").value,R=+$("dr").value*1e6,D=+$("dd").value*1000;if(!(R>0)){return}var tx=L/R*1000,pr=D/2e8*1000;
+$("dOut").innerHTML=[["Transmission delay",tx.toFixed(3)+" ms"],["Propagation delay",pr.toFixed(3)+" ms"],["Total one-way",(tx+pr).toFixed(3)+" ms"],["Bandwidth-delay product",Math.round(R*D/2e8)+" bits"]].map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("")}
+["ds","dr","dd"].forEach(function(i){$(i).oninput=delay});
+function marks(){var v=function(i,mx){return Math.min(mx,Math.max(0,+$(i).value||0))};var cie=v("m1",7.5)+v("m2",7.5)+v("m3",7.5)+v("m4",7.5)+v("m5",10),t=cie+v("m6",60);
+$("mOut").innerHTML=[["CIE total (of 40)",cie.toFixed(1)],["Grand total (of 100)",t.toFixed(1)],["ESE needed for 50 total",Math.max(0,50-cie).toFixed(1)+" of 60"]].map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("")}
+["m1","m2","m3","m4","m5","m6"].forEach(function(i){$(i).oninput=marks});
+$("portT").innerHTML='<tr><th>Protocol</th><th>Port</th></tr>'+PORTS.map(function(p){return '<tr><td>'+p[0]+'</td><td>'+p[1]+'</td></tr>'}).join("");
+S.pts=S.pts||0;S.days=S.days||[];S.fc=S.fc||{};S.rate=S.rate||{};S.sp=S.sp||0;S.fk=S.fk||0;
+function ds(d){return d.getFullYear()+`-`+(d.getMonth()+1)+`-`+d.getDate()}
+function act(p){S.pts+=p;var t=ds(new Date());if(S.days.indexOf(t)<0)S.days.push(t);save();renderPlan()}
+function streak(){var n=0,d=new Date();if(S.days.indexOf(ds(d))<0)d.setDate(d.getDate()-1);while(S.days.indexOf(ds(d))>=0){n++;d.setDate(d.getDate()-1)}return n}
+function prog(){var a=0,d=0;MODS.forEach(function(m,mi){m[3].forEach(function(_,i){a++;if(S.d[mi+`-`+i])d++})});return[d,a]}
+var _dq=drawQ;drawQ=function(){_dq();if(Q.i>=Q.qs.length&&!Q.paid){Q.paid=1;if(Q.k==`gen`&&Q.s==10)S.ace=1;act(Q.s*2)}};
+$(`modList`).addEventListener(`change`,function(e){if(e.target.checked)act(1)});
+// plan
+function renderPlan(){var p=prog(),st=streak();
+$(`statBox`).innerHTML=`<h3>Your streak</h3><p class='big' style='margin:0'>`+st+` day`+(st==1?``:`s`)+`</p><p class='mu'>`+S.pts+` points · `+p[0]+` of `+p[1]+` topics done</p><p class='mu'>Points come from ticking topics, quizzes, flashcards and games.</p>`;
+var B=[[`First steps`,p[0]>=1,`tick your first topic`],[`Halfway`,p[0]*2>=p[1],`finish half the topics`],[`3-day streak`,st>=3,`study 3 days in a row`],[`Quiz ace`,!!S.ace,`score 10/10 in the quiz`],[`Subnet master`,S.sp>=5,`solve 5 subnet questions`],[`Card shark`,S.fk>=20,`know 20 flashcards`]];
+$(`bgBox`).innerHTML=B.map(function(b){return `<span style='display:inline-block;margin:0 8px 8px 0;padding:4px 12px;border-radius:20px;border:1px solid var(--bd);`+(b[1]?`background:var(--ac);color:#fff`:`color:var(--mu)`)+`'>`+(b[1]?`✔ `:``)+b[0]+` (`+b[2]+`)</span>`}).join(``);
+var w=[];[`r`,`a`].forEach(function(c){MODS.forEach(function(m,mi){m[3].forEach(function(t,i){if(S.rate[mi+`-`+i]==c)w.push((c==`r`?`Weak: `:`Okay: `)+t+` (`+m[0].split(`:`)[0]+`)`)})})});
+$(`weakBox`).innerHTML=w.length?`<ul>`+w.map(function(x){return `<li>`+x+`</li>`}).join(``)+`</ul>`:`<p class='mu'>Rate your topics below. Weak and okay ones will be listed here.</p>`;
+var e=$(`exD`).value,o=$(`exO`);if(!e){o.textContent=`Pick your exam date to get a daily target.`;return}
+var dl=Math.ceil((new Date(e)-new Date().setHours(0,0,0,0))/864e5),rem=p[1]-p[0];
+o.textContent=dl<=0?`The exam date is today or has passed.`:rem==0?`All topics done. Use the days left for revision and the question bank.`:dl+` days left. Finish about `+(rem/dl).toFixed(1)+` topics a day (`+rem+` left).`}
+function renderRate(){$(`rateBox`).innerHTML=MODS.map(function(m,mi){return `<p><b>`+m[0]+`</b></p>`+m[3].map(function(t,i){var k=mi+`-`+i,v=S.rate[k]||``;return `<div class='t' style='align-items:center'><select data-k='`+k+`' aria-label='Rating for `+t+`'>`+[[``,`Not rated`],[`r`,`Red (weak)`],[`a`,`Amber (okay)`],[`g`,`Green (strong)`]].map(function(o){return `<option value='`+o[0]+`'`+(v==o[0]?` selected`:``)+`>`+o[1]+`</option>`}).join(``)+`</select> <span>`+t+`</span></div>`}).join(``)}).join(``)}
+$(`rateBox`).onchange=function(e){if(e.target.dataset.k){S.rate[e.target.dataset.k]=e.target.value;save();renderPlan()}};
+$(`exD`).value=S.ex||``;$(`exD`).onchange=function(){S.ex=$(`exD`).value;save();renderPlan()};
+// flashcards
+var FC=PORTS.map(function(p){return[`Port for `+p[0]+`?`,p[1]]}).concat([[`Which layer routes packets?`,`Network layer (router)`],[`Which layer does framing and MAC addressing?`,`Data link layer`],[`Bandwidth-delay product?`,`Bandwidth × delay = bits in flight`],[`TCP three-way handshake?`,`SYN, SYN-ACK, ACK`],[`Which routing uses Bellman-Ford?`,`Distance vector`],[`Which routing uses Dijkstra?`,`Link state`],[`Usable hosts formula?`,`2^h − 2`],[`What does ARP do?`,`IP address to MAC address`],[`What does NAT do?`,`Maps private IPs to a public IP`],[`UDP header size?`,`8 bytes`],[`Where is CSMA/CD used?`,`Wired Ethernet`],[`DHCP steps?`,`Discover, Offer, Request, Acknowledge`]]),fcI=-1,fcF=false;
+function fcNext(){var m=9,c=[];FC.forEach(function(_,i){var b=S.fc[i]||0;if(i==fcI)return;if(b<m){m=b;c=[i]}else if(b==m)c.push(i)});fcI=c[Math.floor(Math.random()*c.length)];fcF=false;fcDraw()}
+function fcDraw(){var k=FC[fcI],ms=FC.filter(function(_,i){return(S.fc[i]||0)>=3}).length;$(`fcBox`).innerHTML=`<p class='mu'>Mastered `+ms+` of `+FC.length+`. Cards you miss come back more often.</p><div class='card' style='text-align:center;min-height:90px;margin:8px 0'><b>`+k[0]+`</b>`+(fcF?`<p class='big' style='font-size:1.3rem;margin:8px 0 0'>`+k[1]+`</p>`:``)+`</div>`+(fcF?`<button class='b' onclick='fcR(1)'>I knew it</button> <button class='b' style='background:var(--bad)' onclick='fcR(0)'>Again</button>`:`<button class='b' onclick='fcF=true;fcDraw()'>Show answer</button>`)}
+function fcR(ok){var b=S.fc[fcI]||0;S.fc[fcI]=ok?Math.min(3,b+1):0;if(ok){S.fk++;act(1)}else save();fcNext()}
+// simulators
+var SIM={'OSI: a packet’s journey':[`Application: your browser creates the HTTP request (data).`,`Presentation: the data is encoded and may be encrypted.`,`Session: a session between the two applications is set up.`,`Transport: TCP adds a header with port numbers. It is now a segment.`,`Network: IP adds source and destination addresses. It is now a packet.`,`Data link: a frame header and trailer with MAC addresses are added.`,`Physical: the frame leaves as bits on the wire. The receiver removes each header in reverse order.`],
+'TCP handshake and slow start':[`Client sends SYN.`,`Server replies SYN-ACK.`,`Client sends ACK. The connection is open.`,`Slow start begins: cwnd = 1 segment.`,`cwnd doubles every RTT: 1, 2, 4, 8.`,`cwnd reaches ssthresh (say 8). Congestion avoidance starts: +1 per RTT (9, 10, 11).`,`Loss detected: ssthresh = cwnd / 2. Tahoe restarts at 1. Reno uses fast recovery.`],
+'Go-Back-N (window 4)':[`Sender sends frames 0, 1, 2, 3. The window is full.`,`Frame 1 is lost on the way.`,`Receiver ACKs frame 0. It discards 2 and 3 because they are out of order.`,`The timer for frame 1 expires.`,`Go-Back-N: sender resends 1, 2 and 3.`,`Receiver accepts them in order. The window slides forward. Selective Repeat would resend only frame 1.`],
+'Dijkstra from A':[`Graph: A-B 4, A-C 2, C-B 1, B-D 5, C-D 8. Start: A=0, all others ∞.`,`Visit A: B=4, C=2.`,`Visit C (lowest, 2): B via C = 3, better than 4. D = 10.`,`Visit B (3): D via B = 8, better than 10.`,`Visit D (8). Done: A=0, C=2, B=3, D=8.`]},sk=Object.keys(SIM)[0],si=0;
+function simDraw(){var s=SIM[sk];$(`simBox`).innerHTML=`<ol>`+s.slice(0,si).map(function(x,i){return `<li style='margin:6px 0;`+(i==si-1?`font-weight:600`:`color:var(--mu)`)+`'>`+x+`</li>`}).join(``)+`</ol><button class='b' onclick='simGo()'>`+(si>=s.length?`Restart`:si?`Next step`:`Start`)+`</button>`}
+function simGo(){si=si>=SIM[sk].length?0:si+1;simDraw()}
+$(`simSel`).innerHTML=Object.keys(SIM).map(function(k){return `<option>`+k+`</option>`}).join(``);$(`simSel`).onchange=function(){sk=this.value;si=0;simDraw()};
+// question bank
+var QB=[[0,3,`Define the delay product.`,`Delay product = bandwidth × propagation delay. It is the number of bits that can be on the link at once.`],[0,9,`Compare the OSI and TCP/IP models.`,`OSI has 7 layers, TCP/IP has 4. OSI is a reference model, TCP/IP is the model the Internet runs on. Mapping: Application, Presentation and Session go to Application; Transport to Transport; Network to Internet; Data link and Physical to Link. OSI separates services, interfaces and protocols clearly. Add a diagram.`],[1,3,`What is bit stuffing?`,`Used in HDLC. After five consecutive 1s the sender inserts a 0, so data never looks like the flag 01111110.`],[1,9,`Explain Go-Back-N and Selective Repeat.`,`GBN: sender window up to 2ⁿ−1, receiver window 1. On error, resend from the lost frame onward. SR: both windows 2ⁿ⁻¹, only the lost frame is resent and the receiver buffers out-of-order frames. SR uses the link better but needs more buffer. Draw a timeline.`],[2,3,`Differentiate distance vector and link state routing.`,`DV: each router shares its table with neighbours only (Bellman-Ford, RIP). LS: each router floods link information to all and runs Dijkstra (OSPF).`],[2,9,`Explain subnetting with an example.`,`Subnetting splits a network by borrowing host bits. Example: 192.168.1.0/24 into 4 subnets uses /26, mask 255.255.255.192, 62 hosts each. Subnets start at .0, .64, .128 and .192. Show the network, broadcast and host range of each.`],[3,3,`What is NAT?`,`NAT translates private addresses to a public address at the router. Many hosts share one public IP and internal addresses stay hidden.`],[3,9,`Explain the DHCP process.`,`Discover (client broadcast), Offer (server proposes an IP), Request (client accepts), Acknowledge (server confirms with lease time, mask, gateway and DNS). Draw the message exchange.`],[4,3,`Why is UDP called connectionless?`,`It sends datagrams without a handshake, ordering or retransmission. It is fast but not reliable.`],[4,9,`Explain TCP congestion control.`,`Slow start: cwnd doubles each RTT until ssthresh. Congestion avoidance: cwnd grows by 1 per RTT. On loss, ssthresh = cwnd/2. Tahoe restarts at 1, Reno uses fast retransmit and fast recovery. Draw the cwnd graph.`]];
+$(`qbList`).innerHTML=QB.map(function(q){return `<details><summary><span>`+q[2]+`</span><span class='mu'>Module `+['I','II','III','IV','V'][q[0]]+` · `+q[1]+` marks</span></summary><div class='in'>`+q[3]+`</div></details>`}).join(``);
+// games
+var LAY=[`Application`,`Presentation`,`Session`,`Transport`,`Network`,`Data link`,`Physical`],osn=0,osO=[];
+function osStart(){osn=0;osO=LAY.slice().sort(function(){return Math.random()-.5});osDraw(``)}
+function osDraw(m){$(`osBox`).innerHTML=`<h3>Order the OSI layers</h3><p class='mu'>Tap the layers from layer 7 (top) down to layer 1.</p>`+osO.map(function(l){var d=LAY.indexOf(l)<osn;return d?`<button class='opt' disabled style='opacity:.5'>`+(7-LAY.indexOf(l))+`. `+l+`</button>`:`<button class='opt' data-l='`+l+`' onclick='osClick(this.dataset.l)'>`+l+`</button>`}).join(``)+`<p class='mu'>`+m+`</p>`+(osn==7?`<button class='b' onclick='osStart()'>Play again</button>`:``)}
+function osClick(l){if(LAY[osn]==l){osn++;if(osn==7){act(3);osDraw(`All seven in order. +3 points.`)}else osDraw(``)}else osDraw(`Not that one. Which layer comes next from the top?`)}
+var sp=null;
+function spNew(){var r=function(n){return Math.floor(Math.random()*n)},p=[16,20,22,24,26,27,28][r(7)],o=[10,172,192][r(3)],ip=[o,o==172?16+r(16):r(256),r(256),1+r(254)].join(`.`),n=ip2n(ip),m=(0xFFFFFFFF<<(32-p))>>>0,net=(n&m)>>>0,bc=(net|(~m>>>0))>>>0,t=r(3);
+sp=t==0?{q:`How many usable hosts are in `+ip+`/`+p+`?`,a:String(Math.pow(2,32-p)-2)}:t==1?{q:`What is the network address of `+ip+`/`+p+`?`,a:n2ip(net)}:{q:`What is the broadcast address of `+ip+`/`+p+`?`,a:n2ip(bc)};spDraw(``)}
+function spDraw(m){$(`spBox`).innerHTML=`<h3>Subnet practice</h3><p class='mu'>Solved so far: `+S.sp+`</p>`+(sp?`<p><b>`+sp.q+`</b></p><input id='spA' style='width:100%' aria-label='Your answer'><div style='margin-top:8px'><button class='b' onclick='spChk()'>Check</button> <button class='b' style='background:var(--mu)' onclick='spNew()'>New question</button></div>`:`<button class='b' onclick='spNew()'>Start</button>`)+`<p id='spM' class='mu'>`+m+`</p>`}
+function spChk(){var v=$(`spA`).value.trim();if(v==sp.a){S.sp++;act(2);spNew();$(`spM`).textContent=`Correct, +2 points. Here is the next question.`}else $(`spM`).textContent=`Not quite. Network = IP AND mask. Broadcast = all host bits set to 1. Usable hosts = 2^h − 2.`}
+fcNext();simDraw();osStart();spDraw(``);renderRate();renderPlan();
+renderMods();renderNotes();renderAsg2();sub();conv("d");delay();marks();bests();
+var h=location.hash.slice(1);show(TABS.some(function(t){return t[0]==h})?h:"home");
+window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(TABS.some(function(t){return t[0]==h}))show(h)});
+</script>
+</body>
+</html>
